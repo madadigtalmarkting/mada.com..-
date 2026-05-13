@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الأعمال</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Cairo',sans-serif;
+}
+
+body{
+background:#0b1020;
+color:#fff;
+}
+
+/* HEADER */
+header{
+width:100%;
+padding:20px 40px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:#ffffff08;
+backdrop-filter:blur(15px);
+border-bottom:1px solid #ffffff10;
+position:fixed;
+top:0;
+left:0;
+}
+
+.logo{
+color:#00d2ff;
+font-weight:900;
+font-size:22px;
+}
+
+nav a{
+color:#fff;
+text-decoration:none;
+margin-left:15px;
+}
+
+nav a:hover{
+color:#00d2ff;
+}
+
+/* TITLE */
+h1{
+text-align:center;
+margin-top:100px;
+color:#00d2ff;
+}
+
+/* LIST */
+.container{
+max-width:700px;
+margin:20px auto;
+display:flex;
+flex-direction:column;
+gap:10px;
+padding:10px;
+}
+
+.card{
+background:#11182f;
+padding:15px;
+border-radius:12px;
+border:1px solid #ffffff10;
+cursor:pointer;
+transition:.3s;
+}
+
+.card:hover{
+transform:scale(1.02);
+}
+
+.name{
+color:#00d2ff;
+font-weight:bold;
+}
+
+.spec{
+color:#aaa;
+font-size:14px;
+}
+
+/* POPUP */
+.popup{
+position:fixed;
+inset:0;
+background:#000000aa;
+display:none;
+align-items:center;
+justify-content:center;
+}
+
+.box{
+background:#11182f;
+padding:20px;
+border-radius:15px;
+width:300px;
+}
+
+input{
+width:100%;
+padding:10px;
+margin:8px 0;
+border:none;
+border-radius:8px;
+outline:none;
+}
+
+button{
+width:100%;
+padding:10px;
+background:#00d2ff;
+border:none;
+border-radius:8px;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+<div class="logo">Work System</div>
+
+<nav>
+<a href="index1.html">الرئيسية</a>
+<a href="Employee.html">الموظفين</a>
+<a href="Project.html">المشاريع</a>
+<a href="Work.html">الاعمال</a>
+</nav>
+</header>
+
+<h1>الاعمال</h1>
+
+<div class="container" id="list"></div>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+<div class="box">
+
+<h3>تسجيل دخول الموظف</h3>
+
+<input id="user" placeholder="الاسم">
+<input id="pass" type="password" placeholder="الباسورد">
+
+<button onclick="login()">دخول</button>
+
+</div>
+</div>
+
+<script>
+let selected = null;
+
+// 15 موظف
+let employees = [
+{
+name:"حنان توفيق",
+spec:"مواقع",
+page:"hanan.html",
+admin:{user:"ziad",pass:"ziad2325"},
+user:{user:"hanan",pass:"hanan222"}
+},
+{
+name:"حنان توفيق",
+spec:"uiux",
+page:"hanan1.html",
+admin:{user:"ziad",pass:"ziad2325"},
+user:{user:"hanan",pass:"hanan222"}
+},
+{
+name:"ادهم هشام",
+spec:"تطبيقات",
+page:"adham.html",
+admin:{user:"ziad",pass:"ziad2325"},
+user:{user:"adham",pass:"adham333"}
+},
+{
+name:"ادهم هشام",
+spec:"الامن السيبراني",
+page:"adham3.html",
+admin:{user:"ziad",pass:"ziad2325"},
+user:{user:"adham",pass:"adham333"}
+},
+{
+name:"عمرو",
+spec:"الامن السبراني",
+page:"amr222.html",
+admin:{user:"ziad",pass:"ziad2325"},
+user:{user:"amr",pass:"amr222"}
+},
+{
+name:"محمد مجدي",
+spec:"مدير الحسابات",
+page:"mohamed.html",
+admin:{user:"ziad",pass:"ziad2325"},
+user:{user:"mohamed",pass:"mohamed222"}
+},
+{
+name:"حسن غانم",
+spec:"سوشيال ميديا",
+page:"hassan.html",
+admin:{user:"ziad",pass:"ziad2325"},
+user:{user:"hassan",pass:"hassan555"}
+},
+{
+name:"محمد وليد",
+spec:" جرافيك",
+page:"mohamed2.html",
+admin:{user:"ziad",pass:"ziad2325"},
+user:{user:"mohamed222",pass:"mohamed222"}
+},
+{
+name:"عبد الله صابر",
+spec:"مصور",
+page:"abdullah.html",
+admin:{user:"ziad",pass:"ziad2325"},
+user:{user:"abdullah",pass:"abdullah222"}
+},
+{
+name:"احمد جمعه",
+spec:"مصور",
+page:"ahmed.html",
+admin:{user:"ziad",pass:"ziad2325"},
+user:{user:"ahmed",pass:"ahmed333"}
+},
+{
+name:"احمد رؤوف",
+spec:"hr",
+page:"ahmed2.html",
+admin:{user:"ziad",pass:"ziad2325"},
+user:{user:"ahmed",pass:"ahmed222"}
+},
+{
+name:"سماح",
+spec:"مودريتور",
+page:"samah.html",
+admin:{user:"ziad",pass:"ziad2325"},
+user:{user:"samah",pass:"samah222"}
+},
+{
+name:"خلود",
+spec:"مودريتور ",
+page:"kholoud.html",
+admin:{user:"ziad",pass:"ziad2325"},
+user:{user:"kholoud",pass:"kholoud333"}
+},
+{
+name:"هبه",
+spec:"سيلز ",
+page:"habe.html",
+admin:{user:"ziad",pass:"ziad2325"},
+user:{user:"habe",pass:"habe2222"}
+},
+{
+name:"ولاء",
+spec:"سيلز ",
+page:"walaa.html",
+admin:{user:"ziad",pass:"ziad2325"},
+user:{user:"walaa",pass:"walaa4545"}
+},
+{
+name:"شهد",
+spec:"كونتنت كريتور ",
+page:"shahd.html",
+admin:{user:"ziad",pass:"ziad2325"},
+user:{user:"shahd",pass:"shahd555"}
+}
+];
+
+function render(){
+let list = document.getElementById("list");
+list.innerHTML = "";
+
+employees.forEach((e,i)=>{
+list.innerHTML += `
+<div class="card" onclick="openLogin(${i})">
+<div class="name">${e.name}</div>
+<div class="spec">${e.spec}</div>
+</div>
+`;
+});
+}
+
+function openLogin(i){
+selected = i;
+
+document.getElementById("popup").style.display="flex";
+
+// تنظيف البيانات القديمة
+document.getElementById("user").value="";
+document.getElementById("pass").value="";
+}
+
+function login(){
+
+if(selected === null){
+alert("اختار موظف الأول");
+return;
+}
+
+let username = document.getElementById("user").value;
+let password = document.getElementById("pass").value;
+
+let emp = employees[selected];
+
+// دخول الأدمن
+if(
+username === emp.admin.user &&
+password === emp.admin.pass
+){
+alert("تم دخول الأدمن ✅");
+window.location.href = emp.page + "?role=admin";
+return;
+}
+
+// دخول الشخص العادي
+if(
+username === emp.user.user &&
+password === emp.user.pass
+){
+alert("تم الدخول ✅");
+window.location.href = emp.page + "?role=user";
+return;
+}
+
+alert("اسم المستخدم أو الباسورد غلط ❌");
+}
+
+render();
+
+
+</script>
+
+</body>
+</html>
